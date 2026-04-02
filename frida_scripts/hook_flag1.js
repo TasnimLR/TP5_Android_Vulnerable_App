@@ -11,18 +11,18 @@ Java.perform(function() {
 
     // Methode 1: Hook submitFlag pour forcer le bon flag
     FlagOneLoginActivity.submitFlag.implementation = function(view) {
-        console.log("[*] submitFlag() appelé");
+        console.log("[*] submitFlag() appele");
 
         // Trouver l'EditText et forcer la valeur
         var editText = this.findViewById(0x7f080063); // R.id.editText2
         if (editText) {
             editText.setText("F1ag_0n3");
-            console.log("[+] Flag injecté: F1ag_0n3");
+            console.log("[+] Flag injecte: F1ag_0n3");
         }
 
-        // Appeler l'implémentation originale
+        // Appeler l'implementation originale
         this.submitFlag(view);
-        console.log("[+] Flag 1 soumis !");
+        console.log("[+] Flag 1 soumis");
     };
 
     // Methode 2: Hook la comparaison de strings
@@ -31,9 +31,9 @@ Java.perform(function() {
     original_a.implementation = function(s1, s2) {
         console.log("[*] Comparaison: '" + s1 + "' == '" + s2 + "'");
         var result = original_a.call(this, s1, s2);
-        console.log("[*] Résultat: " + result);
+        console.log("[*] Resultat: " + result);
         return result;
     };
 
-    console.log("[+] Hook Flag 1 activé - Flag attendu: F1ag_0n3");
+    console.log("[+] Hook Flag 1 active - Flag attendu: F1ag_0n3");
 });
