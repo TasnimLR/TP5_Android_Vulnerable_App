@@ -166,7 +166,7 @@ frida -U -l frida_scripts/hook_flag5_broadcast.js -f b3nac.injuredandroid --no-p
 
 ### 3.1 Lancement
 
-![Lancement Objection](captures/13_objection_launch.png)
+![Lancement Objection](objection_captures/13_objection_launch.png)
 
 ```bash
 objection -g b3nac.injuredandroid explore
@@ -174,31 +174,31 @@ objection -g b3nac.injuredandroid explore
 
 ### 3.2 Desactivation root detection
 
-![Root detection disable](captures/14_objection_root_disable.png)
+![Root detection disable](objection_captures/14_objection_root_disable.png)
 
 ### 3.3 Desactivation SSL Pinning
 
-![SSL Pinning disable](captures/15_objection_ssl_pinning.png)
+![SSL Pinning disable](objection_captures/15_objection_ssl_pinning.png)
 
 ### 3.4 Liste des activites
 
-![Liste activites](captures/16_objection_list_activities.png)
+![Liste activites](objection_captures/16_objection_list_activities.png)
 
 ### 3.5 Lancement des activites exportees
 
-![Launch exported activity](captures/17_objection_launch_activity.png)
+![Launch exported activity](objection_captures/17_objection_launch_activity.png)
 
 ### 3.6 Lecture des SharedPreferences
 
-![SharedPreferences](captures/18_objection_shared_prefs.png)
+![SharedPreferences](objection_captures/18_objection_shared_prefs.png)
 
 ### 3.7 Exploration du systeme de fichiers
 
-![Filesystem](captures/19_objection_filesystem.png)
+![Filesystem](objection_captures/19_objection_filesystem.png)
 
 ### 3.8 Hook de methode avec dump complet
 
-![Hook method](captures/20_objection_hook_method.png)
+![Hook method](objection_captures/20_objection_hook_method.png)
 
 ---
 
