@@ -137,15 +137,15 @@ adb shell 'chmod 755 /data/local/tmp/frida-server'
 adb shell '/data/local/tmp/frida-server &'
 ```
 
-### 2.2 Scripts développés
+### 2.2 Scripts developpes
 
 | Script | Cible | Technique |
 |--------|-------|-----------|
-| `hook_flag1.js` | FlagOneLoginActivity | Hook `submitFlag()` + monitor comparaisons |
-| `hook_flag4.js` | FlagFourActivity | Intercept classe `g` (décodeur Base64) |
-| `hook_flag5_broadcast.js` | FlagFiveReceiver | Force compteur à 2, déchiffrement DES |
-| `hook_flag6_des.js` | FlagSixLoginActivity | Hook classe `k` (DES) et `h` (clés) |
-| `hook_bypass_auth.js` | Multi-activités | Bypass global d'authentification |
+| `hook_flag1.js` | FlagOneLoginActivity | Hook submitFlag() + monitor comparaisons |
+| `hook_flag4.js` | FlagFourActivity | Intercept classe g (decodeur Base64) |
+| `hook_flag5_broadcast.js` | FlagFiveReceiver | Force compteur a 2, dechiffrement DES |
+| `hook_flag6_des.js` | FlagSixLoginActivity | Hook classe k (DES) et h (cles) |
+| `hook_bypass_auth.js` | Multi-activites | Bypass global authentification |
 
 ### 2.3 Lancement des scripts
 
@@ -166,43 +166,51 @@ frida -U -l frida_scripts/hook_flag5_broadcast.js -f b3nac.injuredandroid --no-p
 
 ### 3.1 Lancement
 
+![Lancement Objection](captures/13_objection_launch.png)
+
 ```bash
 objection -g b3nac.injuredandroid explore
 ```
 
-### 3.2 Commandes utilisées
+### 3.2 Desactivation root detection
 
-```
-# Désactiver root detection
-android root disable
+![Root detection disable](captures/14_objection_root_disable.png)
 
-# Désactiver certificate pinning
-android sslpinning disable
+### 3.3 Desactivation SSL Pinning
 
-# Lancer activités exportées directement
-android intent launch_activity b3nac.injuredandroid.FlagEightLoginActivity
-android intent launch_activity b3nac.injuredandroid.QXV0aA
-android intent launch_activity b3nac.injuredandroid.ExportedProtectedIntent
+![SSL Pinning disable](captures/15_objection_ssl_pinning.png)
 
-# Lire les SharedPreferences
-android preferences get
+### 3.4 Liste des activites
 
-# Hooker une méthode avec dump complet
-android hooking watch class_method b3nac.injuredandroid.FlagOneLoginActivity.submitFlag \
-    --dump-args --dump-backtrace --dump-return
-```
+![Liste activites](captures/16_objection_list_activities.png)
+
+### 3.5 Lancement des activites exportees
+
+![Launch exported activity](captures/17_objection_launch_activity.png)
+
+### 3.6 Lecture des SharedPreferences
+
+![SharedPreferences](captures/18_objection_shared_prefs.png)
+
+### 3.7 Exploration du systeme de fichiers
+
+![Filesystem](captures/19_objection_filesystem.png)
+
+### 3.8 Hook de methode avec dump complet
+
+![Hook method](captures/20_objection_hook_method.png)
 
 ---
 
-## Résumé des Vulnérabilités
+## Resume des Vulnerabilites
 
-| # | Vulnérabilité | Sévérité | CWE |
+| # | Vulnerabilite | Severite | CWE |
 |---|--------------|----------|-----|
-| 1 | Credentials hardcodés dans le code source | CRITIQUE | CWE-798 |
-| 2 | Chiffrement DES obsolète (56-bit) | HAUTE | CWE-327 |
-| 3 | Clés de chiffrement hardcodées en Base64 | CRITIQUE | CWE-321 |
-| 4 | Activités exportées sans permission | HAUTE | CWE-926 |
+| 1 | Credentials hardcodes dans le code source | CRITIQUE | CWE-798 |
+| 2 | Chiffrement DES obsolete (56-bit) | HAUTE | CWE-327 |
+| 3 | Cles de chiffrement hardcodees en Base64 | CRITIQUE | CWE-321 |
+| 4 | Activites exportees sans permission | HAUTE | CWE-926 |
 | 5 | Firebase endpoint public en lecture | HAUTE | CWE-284 |
 | 6 | Obfuscation faible (Base64, ROT47) | MOYENNE | CWE-261 |
-| 7 | BroadcastReceiver exporté | MOYENNE | CWE-926 |
-| 8 | Données sensibles en clair dans SQLite | HAUTE | CWE-312 |
+| 7 | BroadcastReceiver expose | MOYENNE | CWE-926 |
+| 8 | Donnees sensibles en clair dans SQLite | HAUTE | CWE-312 |
