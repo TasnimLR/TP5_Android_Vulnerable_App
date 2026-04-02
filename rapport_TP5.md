@@ -202,6 +202,45 @@ objection -g b3nac.injuredandroid explore
 
 ---
 
+## Phase 4 : Docker & SSL Bypass
+
+### 4.1 Environnement Docker (alternative a l'emulateur local)
+
+```bash
+docker run -d -p 6080:6080 -p 5555:5555 \
+  -e EMULATOR_DEVICE="Samsung Galaxy S10" \
+  --privileged budtmo/docker-android:emulator_11.0
+```
+
+Connexion ADB au conteneur :
+
+```bash
+adb connect localhost:5555
+adb devices
+adb install InjuredAndroid.apk
+```
+
+### 4.2 Bypass SSL Pinning via Frida
+
+```javascript
+Java.perform(function() {
+    var TrustManagerImpl = Java.use('com.android.org.conscrypt.TrustManagerImpl');
+    TrustManagerImpl.verifyChain.implementation = function() {
+        return arguments[0];
+    };
+});
+```
+
+Lancement :
+
+```bash
+frida -U -l ssl_bypass.js -f b3nac.injuredandroid --no-pause
+```
+
+**Resultat :** Tout le trafic HTTPS de l'application est interceptable via Burp Suite sans erreur de certificat.
+
+---
+
 ## Resume des Vulnerabilites
 
 | # | Vulnerabilite | Severite | CWE |
@@ -214,3 +253,18 @@ objection -g b3nac.injuredandroid explore
 | 6 | Obfuscation faible (Base64, ROT47) | MOYENNE | CWE-261 |
 | 7 | BroadcastReceiver expose | MOYENNE | CWE-926 |
 | 8 | Donnees sensibles en clair dans SQLite | HAUTE | CWE-312 |
+
+---
+
+## Recommandations
+
+| Priorite | Mesure | Detail |
+|----------|--------|--------|
+| CRITIQUE | Ne jamais hardcoder de credentials | Utiliser Android Keystore ou variables d'environnement |
+| CRITIQUE | Remplacer DES par AES-256-GCM | DES est casse depuis 1999, cle 56-bit insuffisante |
+| HAUTE | Restreindre les activites exportees | Ajouter `android:exported="false"` ou des permissions explicites |
+| HAUTE | Securiser Firebase | Mettre en place des regles d'acces avec authentification |
+| HAUTE | Chiffrer SQLite | Utiliser SQLCipher pour les donnees sensibles |
+| MOYENNE | Certificate Pinning robuste | Implementer le pinning au niveau reseau (Network Security Config) |
+| MOYENNE | Obfuscation reelle | Utiliser ProGuard/R8 avec regles strictes, pas du Base64 |
+| MOYENNE | Root/emulateur detection | Renforcer la detection avec plusieurs vecteurs |

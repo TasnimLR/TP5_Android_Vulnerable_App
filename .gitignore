@@ -1,0 +1,8 @@
+InjuredAndroid.apk
+jadx.zip
+jadx/
+sources_decompilees/
+*.class
+*.dex
+__pycache__/
+.DS_Store
